@@ -4,6 +4,13 @@ title: Changelog
 
 Changes in each public release are recorded below.
 
+## 0.90.0
+
+- Stopping a chat atomically clears queued background wakes, prevents interrupted turns from chaining follow-up reviews or re-wakes, hides zero-output background stop notices from foreground chat feeds, and localizes interruption reasons across the desktop app and terminal chat.
+- Decouple background learning review and dreaming consolidation onto an invisible internal maintenance lane (`__maintenance__`), enforce a strict L4 host tool boundary, and expose unified background status and cancellation across the desktop app and terminal TUI.
+- Play videos inline in chat (via native video artifacts, self-contained HTML widgets, and local Markdown media with HTTP Range seeking) and resolve relative, doc-relative, line-anchored, and cross-project local file links reliably in the desktop app.
+- Flatten text-only message part arrays to plain strings for non-cache-marked OpenAI-compatible endpoints, strip empty text blocks alongside non-empty parts, and raise provider HTTP error detail retention from 500 to 2000 characters so multi-branch validation errors are not truncated.
+
 ## 0.89.0
 
 - ACP conversations negotiate protocol-native system prompt append (`sessionCapabilities.systemPrompt` and Antigravity `_meta.antigravity.systemPrompt.append`) or unified isolated `AGENTS.md` (with `.gemini/settings.json` for Gemini CLI, never writing into user project folders), while native API conversations deliver per-turn dynamic context chronologically via mid-conversation system messages (folding transparently for providers that restrict system messages to index 0) and remove alienating reference-attachment and disk-filename framing.

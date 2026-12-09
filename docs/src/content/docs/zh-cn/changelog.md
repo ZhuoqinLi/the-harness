@@ -4,6 +4,13 @@ title: 变更记录
 
 以下记录各个公开版本的变更。
 
+## 0.90.0
+
+- 停止对话时自动清空排队中的后台唤醒任务，禁止已中断回合继续触发后续复盘或重新唤醒，隐藏零输出后台中断在前台对话中的幽灵提示，并在桌面端与终端对话中本地化中断原因显示。
+- Decouple background learning review and dreaming consolidation onto an invisible internal maintenance lane (`__maintenance__`), enforce a strict L4 host tool boundary, and expose unified background status and cancellation across the desktop app and terminal TUI. <!-- untranslated -->
+- 支持在对话内直接播放视频（原生视频产物、自包含 HTML 交互卡片与本地 Markdown 媒体，带 HTTP Range 分片拖动），并修复桌面端中相对路径、文档内相对链接、带行号链接与跨项目本地文件点击打开时的路径解析。
+- 对无需分块 `cache_control` 标记的 OpenAI 兼容接口将纯文本消息块数组展平为普通字符串、移除与其他内容并存的空文本块，并将提供商 HTTP 错误详情截断上限从 500 提升至 2000 字符，避免校验报错丢失关键分支信息。
+
 ## 0.89.0
 
 - ACP 会话优先通过协议原生 `systemPrompt` 追加（标准 `sessionCapabilities.systemPrompt` 与 Antigravity `_meta.antigravity.systemPrompt.append`）或隔离会话目录内统一的 `AGENTS.md`（Gemini CLI 通过 `.gemini/settings.json` 指向同一份 `AGENTS.md`，绝不写入用户项目目录）交付静态身份与行为准则；原生 API 会话将每轮动态上下文按时间顺序以对话中 `system` 消息交付（对仅支持首条 `system` 的模型自动折叠），并移除外部附件式与磁盘文件名提示的异化包装。
